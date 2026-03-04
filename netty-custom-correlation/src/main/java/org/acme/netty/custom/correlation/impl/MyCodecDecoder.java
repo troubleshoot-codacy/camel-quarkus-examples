@@ -49,7 +49,9 @@ public class MyCodecDecoder extends DelimiterBasedFrameDecoder {
             try {
                 int pos = buf.bytesBefore((byte) startByte);
                 if (pos >= 0) {
-                    ByteBuf msg = buf.readerIndex(pos + 1).slice();
+                    ByteBuf msg =
+                      buf.readerIndex(pos + 1)
+                         .slice();
                     return asString(msg);
                 } else {
                     throw new DecoderException("Did not find start byte " + (int) startByte);
